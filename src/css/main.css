@@ -102,7 +102,7 @@ confirm-mod.delete .content .buttons .button.main {
 
 
 
-@media only screen and (max-device-width: 680px) {
+@media only screen and (max-width: 680px) {
 
     confirm-mod {
         height: 100%;
@@ -113,7 +113,7 @@ confirm-mod.delete .content .buttons .button.main {
 
 
 
-@media only screen and (max-device-width: 400px) {
+@media only screen and (max-width: 400px) {
 
 	confirm-mod .content .text {
 		text-align: center;
