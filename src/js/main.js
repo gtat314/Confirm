@@ -153,13 +153,20 @@ function Confirm( schema ) {
 };
 
 /**
- * 
+ * @method
+ * @public
+ * @returns {void}
  */
 Confirm.prototype.destroy = function() {
 
-    document.body.removeEventListener( 'keydown', this._handleKeydown );    
-    this._yesElem.removeEventListener( 'click', this._handleYes );    
-    this._yesElem = null;
+    if ( this._confirmElem === null ) {
+
+        return;
+
+    }
+
+    document.body.removeEventListener( 'keydown', this._handleKeydown );
+    this._yesElem.removeEventListener( 'click', this._handleYes );
 
     if ( this._noElem !== null ) {
 
@@ -168,14 +175,15 @@ Confirm.prototype.destroy = function() {
 
     }
 
-    while ( this._confirmElem.firstChild ) {
-
-        this._confirmElem.firstChild.remove();
-
-    }
-
     this._confirmElem.remove();
+
+    this._yesElem = null;
     this._confirmElem = null;
+    this._yesClbk = null;
+    this._noClbk = null;
+    this._handleYes = null;
+    this._handleNo = null;
+    this._handleKeydown = null;
 
 };
 
@@ -183,41 +191,48 @@ Confirm.prototype.destroy = function() {
 
 
 /**
- * 
+ * @method
  * @private
+ * @returns {void}
  */
 Confirm.prototype._evt_click_yesElem = function() {
 
+    const clbk = this._yesClbk;
+
     this.destroy();
 
-    if ( this._yesClbk !== null ) {
+    if ( clbk !== null ) {
 
-        this._yesClbk();
+        clbk();
 
     }
 
 };
 
 /**
- * 
+ * @method
  * @private
+ * @returns {void}
  */
 Confirm.prototype._evt_click_noElem = function() {
 
+    const clbk = this._noClbk;
+
     this.destroy();
 
-    if ( this._noClbk !== null ) {
+    if ( clbk !== null ) {
 
-        this._noClbk();
+        clbk();
 
     }
 
 };
 
 /**
- * 
+ * @method
  * @private
  * @param {Event} evt 
+ * @returns {void}
  */
 Confirm.prototype._evt_keydown = function( evt ) {
 
